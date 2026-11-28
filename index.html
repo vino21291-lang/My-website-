@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>vinoth | Portfolio</title>
+  <title>Vinoth Kumar | Portfolio</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
     html { scroll-behavior: smooth; }
@@ -84,6 +84,7 @@
       border-radius: 5px;
       font-size: 15px;
     }
+    #status { font-weight: bold; margin-top: 10px; }
 
     footer {
       text-align: center;
@@ -98,7 +99,7 @@
 
   <!-- Menu Bar -->
   <nav>
-    <div class="logo">vinoth</div>
+    <div class="logo">Vinoth Kumar</div>
     <ul>
       <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
@@ -110,7 +111,7 @@
   <!-- Home Section -->
   <section id="home">
     <div class="hero">
-      <h1>Hi, I'm vinoth</h1>
+      <h1>Hi, I'm Vinoth Kumar</h1>
       <p>Cloud Support &amp; Infrastructure Enthusiast | AWS, Linux &amp; Web Hosting</p>
       <a href="#skills" class="btn">View My Skills</a>
     </div>
@@ -120,7 +121,7 @@
   <section id="about">
     <div class="card">
       <h2>About Me</h2>
-      <p>I am Vinoth , passionate about cloud infrastructure, Linux server administration, and web technologies. This website is hosted on GitHub Pages to showcase my technical skills and hands-on learning projects.</p>
+      <p>I am Vinoth Kumar, passionate about cloud infrastructure, Linux server administration, and web technologies. This website is hosted on GitHub Pages to showcase my technical skills and hands-on learning projects.</p>
     </div>
   </section>
 
@@ -153,26 +154,45 @@
   <section id="contact">
     <div class="card">
       <h2>Contact</h2>
-      <form onsubmit="sendMessage(event)">
-        <input type="text" id="name" placeholder="Your Name" required>
-        <input type="email" id="email" placeholder="Your Email" required>
-        <textarea id="msg" rows="4" placeholder="Your Message..." required></textarea>
-        <button type="submit" class="btn">Send</button>
+      <form id="contactForm" action="https://formspree.io/f/mgakblwa" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" rows="4" placeholder="Your Message..." required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+        <p id="status"></p>
       </form>
     </div>
   </section>
 
   <footer>
-    <p>&copy; 2026 Vinoth. All rights reserved 2027.</p>
+    <p>&copy; 2026 Vinoth Kumar. All rights reserved.</p>
   </footer>
 
   <script>
-    function sendMessage(event) {
+    const form = document.getElementById("contactForm");
+    const status = document.getElementById("status");
+
+    form.addEventListener("submit", async function(event) {
       event.preventDefault();
-      const name = document.getElementById('name').value;
-      alert("Thank you " + name + "! Your message has been received.");
-      event.target.reset();
-    }
+      status.style.color = "#0066cc";
+      status.innerText = "Sending...";
+
+      const data = new FormData(event.target);
+      const response = await fetch(event.target.action, {
+        method: form.method,
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        status.style.color = "green";
+        status.innerText = "Thank you! Your message has been sent to Vinoth's Gmail.";
+        form.reset();
+      } else {
+        status.style.color = "red";
+        status.innerText = "Oops! There was a problem submitting your form.";
+      }
+    });
   </script>
 
 </body>
