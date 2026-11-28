@@ -15,24 +15,25 @@
       padding: 15px 30px;
       position: sticky;
       top: 0;
+      z-index: 1000;
       display: flex;
       justify-content: space-between;
       align-items: center;
       box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     }
-    nav .logo { color: red; font-size: 20px; font-weight: bold; }
+    nav .logo { color: white; font-size: 20px; font-weight: bold; }
     nav ul { list-style: none; display: flex; gap: 20px; }
     nav ul li a { color: white; text-decoration: none; font-weight: bold; }
     nav ul li a:hover { text-decoration: underline; }
 
     /* Sections */
-    section { padding: 60px 20px; max-width: 900px; margin: auto; }
+    section { padding: 50px 20px; max-width: 900px; margin: auto; }
     .hero {
       text-align: center;
       background: white;
       border-radius: 10px;
       padding: 60px 20px;
-      margin-top: 30px;
+      margin-top: 20px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.05);
     }
     .hero h1 { color: #0066cc; font-size: 32px; margin-bottom: 10px; }
@@ -46,6 +47,7 @@
       border: none;
       cursor: pointer;
       font-size: 16px;
+      display: inline-block;
     }
     .btn:hover { background-color: #004c99; }
 
@@ -55,7 +57,24 @@
       border-radius: 10px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.05);
     }
-    h2 { color: #0066cc; margin-bottom: 15px; border-bottom: 2px solid #e0e0e0; padding-bottom: 5px; }
+    h2 { color: #0066cc; margin-bottom: 20px; border-bottom: 2px solid #e0e0e0; padding-bottom: 8px; }
+
+    /* Skills & Projects Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 15px;
+    }
+    .skill-box {
+      background: #f9fbfd;
+      border-left: 4px solid #0066cc;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .skill-box h3 { color: #004c99; margin-bottom: 8px; font-size: 18px; }
+    .skill-box p { font-size: 14px; color: #555; }
 
     /* Contact Form */
     form { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
@@ -83,6 +102,7 @@
     <ul>
       <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills & Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -90,9 +110,9 @@
   <!-- Home Section -->
   <section id="home">
     <div class="hero">
-      <h1>Welcome to My Website</h1>
-      <p>I am currently learning web development and cloud technologies.</p>
-      <a href="#contact" class="btn">Contact Me</a>
+      <h1>Welcome to My Portfolio</h1>
+      <p>Cloud Support &amp; Infrastructure Enthusiast | AWS, Linux &amp; Web Hosting</p>
+      <a href="#skills" class="btn">View My Skills</a>
     </div>
   </section>
 
@@ -100,7 +120,32 @@
   <section id="about">
     <div class="card">
       <h2>About Me</h2>
-      <p>This is a sample website created for educational and practice purposes. It is built using HTML, CSS, and JavaScript.</p>
+      <p>I am passionate about cloud infrastructure, Linux server administration, and web technologies. This website is hosted on GitHub Pages to showcase my technical skills and hands-on learning projects.</p>
+    </div>
+  </section>
+
+  <!-- Skills & Projects Section -->
+  <section id="skills">
+    <div class="card">
+      <h2>Skills &amp; Hands-on Projects</h2>
+      <div class="grid">
+        <div class="skill-box">
+          <h3>AWS Cloud</h3>
+          <p>Managing EC2 instances, RDS for MySQL databases, VPC networking, and preparing for AWS Solutions Architect certification.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Linux Administration</h3>
+          <p>Command-line operations on Ubuntu LTS, SSH access, SFTP user configuration, and server security practices.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Web Servers &amp; SSL</h3>
+          <p>Deploying PHP &amp; HTML applications on Apache2 web servers and configuring HTTPS using OpenSSL certificates.</p>
+        </div>
+        <div class="skill-box">
+          <h3>GitHub Static Hosting</h3>
+          <p>Built and deployed this responsive portfolio website using HTML5, CSS3, JavaScript, and GitHub Pages.</p>
+        </div>
+      </div>
     </div>
   </section>
 
