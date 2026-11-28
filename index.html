@@ -1,17 +1,135 @@
 <!DOCTYPE html>
-<html>
+<html lang="ta">
 <head>
-  <title>எனது முதல் வெப்சைட்</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>எனது போர்ட்ஃபோலியோ வெப்சைட்</title>
   <style>
-    body { font-family: Arial; text-align: center; background-color: #f0f8ff; padding-top: 50px; }
-    h1 { color: #0066cc; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
+
+    /* Navigation Bar */
+    nav {
+      background-color: #0066cc;
+      padding: 15px 30px;
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    nav .logo { color: white; font-size: 20px; font-weight: bold; }
+    nav ul { list-style: none; display: flex; gap: 20px; }
+    nav ul li a { color: white; text-decoration: none; font-weight: bold; }
+    nav ul li a:hover { text-decoration: underline; }
+
+    /* Sections */
+    section { padding: 60px 20px; max-width: 900px; margin: auto; }
+    .hero {
+      text-align: center;
+      background: white;
+      border-radius: 10px;
+      padding: 60px 20px;
+      margin-top: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .hero h1 { color: #0066cc; font-size: 32px; margin-bottom: 10px; }
+    .hero p { font-size: 18px; color: #555; margin-bottom: 20px; }
+    .btn {
+      background-color: #0066cc;
+      color: white;
+      padding: 10px 25px;
+      text-decoration: none;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .btn:hover { background-color: #004c99; }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    h2 { color: #0066cc; margin-bottom: 15px; border-bottom: 2px solid #e0e0e0; padding-bottom: 5px; }
+
+    /* Contact Form */
+    form { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
+    input, textarea {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #222;
+      color: white;
+      margin-top: 40px;
+    }
   </style>
 </head>
 <body>
-  <h1>வணக்கம்! இது எனது முதல் வெப்சைட்</h1>
-  <p>HTML மற்றும் CSS பயன்படுத்தி இதை உருவாக்கியுள்ளேன்.</p>
+
+  <!-- Menu Bar -->
+  <nav>
+    <div class="logo">MyWebsite</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home">
+    <div class="hero">
+      <h1>வணக்கம்! எனது வெப்சைட்டிற்கு நல்வரவு</h1>
+      <p>நான் வெப் டெவலப்மென்ட் மற்றும் கிளவுட் டெக்னாலஜி கற்றுக்கொண்டு வருகிறேன்.</p>
+      <a href="#contact" class="btn">தொடர்பு கொள்ள</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="card">
+      <h2>என்னைப் பற்றி (About Me)</h2>
+      <p>இது கல்வி மற்றும் பயிற்சி நோக்கத்திற்காக (Education Purpose) உருவாக்கப்பட்ட ஒரு மாதிரி வெப்சைட் ஆகும். HTML, CSS மற்றும் JavaScript ஆகியவற்றைப் பயன்படுத்தி இந்தப் பக்கம் வடிவமைக்கப்பட்டுள்ளது.</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="card">
+      <h2>தொடர்பு கொள்ள (Contact)</h2>
+      <form onsubmit="sendMessage(event)">
+        <input type="text" id="name" placeholder="உங்கள் பெயர்" required>
+        <input type="email" id="email" placeholder="உங்கள் ஈமெயில் (Email)" required>
+        <textarea id="msg" rows="4" placeholder="உங்கள் செய்தி..." required></textarea>
+        <button type="submit" class="btn">அனுப்பு (Send)</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 MyWebsite. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function sendMessage(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value;
+      alert("நன்றி " + name + "! உங்கள் செய்தி வெற்றிகரமாகப் பெறப்பட்டது.");
+      event.target.reset();
+    }
+  </script>
+
 </body>
 </html>
-
-
 
